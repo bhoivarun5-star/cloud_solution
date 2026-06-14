@@ -1,0 +1,302 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudVault - Free Cloud Storage</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cloud"></i>
+                <span>CloudVault</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn-login">Login</a></li>
+                <li><a href="#" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Store Everything, Securely</h1>
+            <p>Free cloud storage for everyone. Access your files anywhere, anytime.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.querySelector('.upload-section').scrollIntoView({behavior: 'smooth'})">
+                    Start Uploading
+                </button>
+                <button class="btn btn-secondary">Learn More</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-box">
+                <i class="fas fa-file"></i>
+            </div>
+            <div class="floating-box" style="animation-delay: 0.5s;">
+                <i class="fas fa-image"></i>
+            </div>
+            <div class="floating-box" style="animation-delay: 1s;">
+                <i class="fas fa-music"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="container">
+            <h2>Upload Your Files</h2>
+            
+            <!-- Storage Usage -->
+            <div class="storage-stats">
+                <div class="stat-card">
+                    <h3>Total Storage</h3>
+                    <p class="stat-value">15 GB</p>
+                    <p class="stat-subtitle">Free for everyone</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Used Storage</h3>
+                    <p class="stat-value">2.3 GB</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 15.3%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Files Uploaded</h3>
+                    <p class="stat-value">128</p>
+                    <p class="stat-subtitle">Documents & media</p>
+                </div>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drag & Drop Files Here</h3>
+                    <p>or</p>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Browse Files
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Files Section -->
+    <section class="files-section">
+        <div class="container">
+            <div class="files-header">
+                <h2>Your Files</h2>
+                <div class="file-actions">
+                    <input type="text" placeholder="Search files..." class="search-box">
+                    <select class="filter-select">
+                        <option>All Files</option>
+                        <option>Documents</option>
+                        <option>Images</option>
+                        <option>Videos</option>
+                        <option>Audio</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Files Grid -->
+            <div class="files-grid" id="filesGrid">
+                <!-- Sample Files -->
+                <div class="file-card">
+                    <div class="file-icon"><i class="fas fa-file-pdf"></i></div>
+                    <h4>Document.pdf</h4>
+                    <p class="file-size">2.4 MB</p>
+                    <p class="file-date">Jan 15, 2024</p>
+                    <div class="file-actions-menu">
+                        <button class="icon-btn" title="Download"><i class="fas fa-download"></i></button>
+                        <button class="icon-btn" title="Share"><i class="fas fa-share"></i></button>
+                        <button class="icon-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <div class="file-icon"><i class="fas fa-file-image"></i></div>
+                    <h4>Photo.jpg</h4>
+                    <p class="file-size">1.8 MB</p>
+                    <p class="file-date">Jan 14, 2024</p>
+                    <div class="file-actions-menu">
+                        <button class="icon-btn" title="Download"><i class="fas fa-download"></i></button>
+                        <button class="icon-btn" title="Share"><i class="fas fa-share"></i></button>
+                        <button class="icon-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <div class="file-icon"><i class="fas fa-file-word"></i></div>
+                    <h4>Resume.docx</h4>
+                    <p class="file-size">512 KB</p>
+                    <p class="file-date">Jan 10, 2024</p>
+                    <div class="file-actions-menu">
+                        <button class="icon-btn" title="Download"><i class="fas fa-download"></i></button>
+                        <button class="icon-btn" title="Share"><i class="fas fa-share"></i></button>
+                        <button class="icon-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="file-card">
+                    <div class="file-icon"><i class="fas fa-file-video"></i></div>
+                    <h4>Video.mp4</h4>
+                    <p class="file-size">45 MB</p>
+                    <p class="file-date">Jan 8, 2024</p>
+                    <div class="file-actions-menu">
+                        <button class="icon-btn" title="Download"><i class="fas fa-download"></i></button>
+                        <button class="icon-btn" title="Share"><i class="fas fa-share"></i></button>
+                        <button class="icon-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2>Why Choose CloudVault?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>End-to-end encryption keeps your files safe and private</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Access Anywhere</h3>
+                    <p>Access your files from any device, anytime, anywhere</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3>Easy Sharing</h3>
+                    <p>Share files and folders with custom permissions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <h3>Auto Sync</h3>
+                    <p>Automatic synchronization across all your devices</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Version History</h3>
+                    <p>Recover previous versions of your files</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Get help whenever you need it from our support team</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2>Simple, Transparent Pricing</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <p class="price">$0<span>/month</span></p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> 15 GB Storage</li>
+                        <li><i class="fas fa-check"></i> Basic Support</li>
+                        <li><i class="fas fa-check"></i> File Sharing</li>
+                        <li><i class="fas fa-times"></i> Advanced Security</li>
+                    </ul>
+                    <button class="btn btn-secondary">Get Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="badge">Popular</span>
+                    <h3>Pro</h3>
+                    <p class="price">$9.99<span>/month</span></p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> 1 TB Storage</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Advanced Sharing</li>
+                        <li><i class="fas fa-check"></i> Advanced Security</li>
+                    </ul>
+                    <button class="btn btn-primary">Upgrade Now</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Business</h3>
+                    <p class="price">$19.99<span>/month</span></p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> 5 TB Storage</li>
+                        <li><i class="fas fa-check"></i> 24/7 Support</li>
+                        <li><i class="fas fa-check"></i> Team Management</li>
+                        <li><i class="fas fa-check"></i> Admin Console</li>
+                    </ul>
+                    <button class="btn btn-secondary">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CloudVault</h4>
+                    <p>Secure cloud storage for everyone</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CloudVault. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
