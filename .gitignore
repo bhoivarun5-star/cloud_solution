@@ -26,3 +26,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Static build folders
+staticfiles_build/
+staticfiles/
