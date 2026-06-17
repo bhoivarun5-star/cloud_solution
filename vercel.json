@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "cloud_project/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "cloud_app/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "cloud_project/wsgi.py"
+    }
+  ]
+}
